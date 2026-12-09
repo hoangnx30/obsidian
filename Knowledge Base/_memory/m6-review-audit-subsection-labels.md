@@ -1,0 +1,10 @@
+---
+name: m6-review-audit-subsection-labels
+description: APFS/AEFS audit question codes come from loaded row context
+type: project
+modified: 2026-11-11T10:04:24.539Z
+---
+
+APFS Review and AEFS Review pass `lookupContext.reviewSubSections` (row ID to raw `subSection`) into their audit dialog. The review processor prefixes Response (including textResponse) and Comment with that subsection; Evidence, Risk Items and callers without the map keep their existing labels. **Why:** question identification without ID parsing or additional API fetches. **How to apply:** keep audit query scope and From/To values unchanged; do not replace subsection with alias implicitly. [[M6 Audit Genie Review Audit Trail]] documents regression and actual-dialog fixture smoke evidence. The requested development PR is temporarily associated with ticket 1540300, not a claim to resolve that ticket's original scope.
+
+Completed dev [m6 PR110653](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/110653) contains initial audit commit `9330d9e6b` and document/ML commit `411f6cd34` (14files), with completed backend dev PR110744 at `7b80bedd`. PRD companions now active/non-draft/conflict-free: frontend [PR110791](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/110791), tip `c58db1e1f`, and backend [PR110792](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/110792), tip `c9cd7b1b`. Exact14/7file remote scopes, no unrelated dev ancestry, target prd, ticket1540300 linked and autocomplete unset verified. PRD frontend2,216pass/21skip, build/lint pass; backend55focused pass/lint pass; full backend3,003pass/1timeout/18skip with the same resetWorkflowTask timeout on untouched prd baseline. Do not claim a green PRD full backend suite. Screenshots retain their earlier fixture/authentication limits. Ticket is externally Resolved; no PRD merge/deployment/production cleanup or ticket transition performed. Original dirty workspaces preserved. [[M6 Incident 1540300 ML Section C Reprocessing]]

@@ -1,0 +1,38 @@
+- Tools like the **'describe'** function in pandas can quickly calculate key statistical measures like mean, standard deviation, and quartiles for all numerical variables in your data frame. 
+    
+- Use the **'value_counts'** function to summarize data into different categories for categorical data. 
+    
+- Box plots offer a more visual representation of the data's distribution for numerical data, indicating features like the median, quartiles, and outliers.
+    
+- Scatter plots are excellent for exploring relationships between continuous variables, like engine size and price, in a car data set.
+    
+- Use Pandas' **'groupby'** method to explore relationships between categorical variables.
+    
+- Use pivot tables and heat maps for better data visualizations.
+    
+- Correlation between variables is a statistical measure that indicates how the changes in one variable might be associated with changes in another variable.
+    
+- When exploring correlation, use scatter plots combined with a regression line to visualize relationships between variables.
+    
+- Visualization functions like **regplot,** from the **seaborn** library, are especially useful for exploring correlation.
+    
+- The **Pearson correlation**, a key method for assessing the correlation between continuous numerical variables, provides two critical values—the coefficient, which indicates the strength and direction of the correlation, and the P-value, which assesses the certainty of the correlation.
+    
+- A correlation coefficient close to 1 or -1 indicates a strong positive or negative correlation, respectively, while one close to zero suggests no correlation.
+    
+- For P-values, values less than .001 indicate strong certainty in the correlation, while larger values indicate less certainty. Both the coefficient and P-value are important for confirming a strong correlation.
+    
+- Heatmaps provide a comprehensive visual summary of the strength and direction of correlations among multiple variables.
+
+| Package/Method                  | Description                                                                                                                                                                                                                                                                           | Code Example                                                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Complete dataframe correlation  | Correlation matrix created using all the attributes of the dataset.                                                                                                                                                                                                                   | 1 df.corr()                                                                                                                                                    |
+| Specific Attribute correlation  | Correlation matrix created using specific attributes of the dataset.                                                                                                                                                                                                                  | 1 df[['attribute1','attribute2',...]].corr()                                                                                                                   |
+| Scatter Plot                    | Create a scatter plot using the data points of the dependent variable along the x-axis and the independent variable along the y-axis.                                                                                                                                                 | 1. from matlplotlib import pyplot as plt<br>    <br>2. plt.scatter(df[['attribute_1']],df[['attribute_2']])                                                    |
+| Regression Plot                 | Uses the dependent and independent variables in a Pandas data frame to create a scatter plot with a generated linear regression line for the data.                                                                                                                                    | 1. import seaborn as sns<br>    <br>2. sns.regplot(x='attribute_1',y='attribute_2', data=df)                                                                   |
+| Box plot                        | Create a box-and-whisker plot that uses the pandas dataframe, the dependent, and the independent variables.                                                                                                                                                                           | 1. import seaborn as sns<br>    <br>2. sns.boxplot(x='attribute_1',y='attribute_2', data=df)                                                                   |
+| Grouping by attributes          | Create a group of different attributes of a dataset to create a subset of the data.                                                                                                                                                                                                   | 1 df_group = df[['attribute_1','attribute_2',...]]                                                                                                             |
+| GroupBy statements              | a. Group the data by different categories of an attribute, displaying the average value of numerical attributes with the same category.b. Group the data by different categories of multiple attributes, displaying the average value of numerical attributes with the same category. | 1. a) df_group = df.groupby(['attribute_1'],as_index=False).mean()<br>    <br>2. b) df_group = df.groupby(['attribute_1','attribute_2'],as_index=False).mean() |
+| Pivot Tables                    | Create Pivot tables for better representation of data based on parameters                                                                                                                                                                                                             | 1 grouped_pivot = df_group.pivot(index='attribute_1',columns='attribute_2')                                                                                    |
+| Pseudocolor plot                | Create a heatmap image using a PsuedoColor plot (or pcolor) using the pivot table as data.                                                                                                                                                                                            | 1. from matlplotlib import pyplot as plt<br>    <br>2. plt.pcolor(grouped_pivot, cmap='RdBu')                                                                  |
+| Pearson Coefficient and p-value | Calculate the Pearson Coefficient and p-value of a pair of attributes                                                                                                                                                                                                                 | 1. From scipy import stats<br>    <br>2. pearson_coef,p_value=stats.pearsonr(df['attribute_1'],df['attribute_2'])                                              |

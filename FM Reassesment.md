@@ -1,0 +1,4 @@
+- Có copy file từ FMA sang FM Reassessment không? Folder sẽ vẫn như hồi FMA. It's new document
+- File upload từ FM Reassessment sẽ vào folder khác đúng không?
+- Không có AI extraction vậy có thể bỏ nút AI đi không? Nó làm user confuse
+- 

@@ -1,0 +1,253 @@
+{
+  "main": {
+    "id": "acbcb0354d6f6716",
+    "type": "split",
+    "children": [
+      {
+        "id": "5f901c40c9075324",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "aec3a7ebf018508e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Knowledge Base/02 Wiki/Personal/Database/index.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "index"
+            }
+          },
+          {
+            "id": "c1a15f984129daca",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Knowledge Base/02 Wiki/Personal/Web Development Foundations/04 Software Design and Testing/01 Domain Modules and Contracts.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01 Domain Modules and Contracts"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d16439f3f778c813",
+    "type": "split",
+    "children": [
+      {
+        "id": "5fd56403c5be14e1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1d550be5e5b46522",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "ab1710f999f4bc60",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e6c5712b99ed1306",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 290.71960067749023
+  },
+  "right": {
+    "id": "9e4b3ee40d7bcf60",
+    "type": "split",
+    "children": [
+      {
+        "id": "9c97d58544159ab0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ae03f715359d6cd4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Knowledge Base/02 Wiki/Personal/Web Development Foundations/04 Software Design and Testing/01 Domain Modules and Contracts.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9b88c962cd9d7482",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Computer Science/Data Structure & Algorithm/Algorithm/Sort/Bucket sort.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Bucket sort"
+            }
+          },
+          {
+            "id": "7a7035415d8bf447",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "3d3eeedc7f5a56da",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "999c87240f1cf30a",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "English New Words.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "c1a15f984129daca",
+  "lastOpenFiles": [
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates Production Refresh 20261208.md",
+    "Knowledge Base/_memory/m6-cost-task-sender-status.md",
+    "Knowledge Base/_memory/m6-cost-ui-feedback-1570672.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates UI Feedback 1570672.md",
+    "Knowledge Base/_memory/m6-production-project-geography-lookup.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Project Country and Region Lookup 20261208.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates Task Sender and Status 1573402.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates Document View Mode 1573065.md",
+    "Knowledge Base/_memory/m6-cost-upload-site-1566794.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates Upload Site Lookup 1566794.md",
+    "Knowledge Base/_memory/m6-cost-reassign-after-accept.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Cost Estimates Reassign After Accept 1572859.md",
+    "Knowledge Base/_memory/m6-browser-sso-profile.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Browser SSO Persistent Profile.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 Neovim Snacks Explorer Environment File Visibility.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/03 Operating Systems/01 Processes Threads and Memory.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/02 Networking/02 Browser Origins Cookies and CORS.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/02 Networking/01 Request Journey and Transport.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/01 Database/02 Indexes and Query Plans.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/01 Database/01 Relational Modeling and SQL.md",
+    "Knowledge Base/02 Wiki/Personal/Database/Cosmos DB/02 Modeling and Partitioning/Cosmos DB Partition and ETag Deep Dive.md",
+    "Knowledge Base/01 Sources/summaries/Web Development Foundations Sources.md",
+    "Knowledge Base/01 Sources/raw/Web Development Foundations Learning Request.md",
+    "Knowledge Base/02 Wiki/Projects/M6/M6 OrbStack to Kiri Docker Migration 2026-12-07.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/Capstone Order Application.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/Study Tracker.md",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/06 Distributed Systems",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/05 Security",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/04 Software Design and Testing",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/03 Operating Systems",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/02 Networking",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations/01 Database",
+    "Knowledge Base/02 Wiki/Personal/Web Development Foundations",
+    "Knowledge Base/02 Wiki/Personal/Database/Cosmos DB/08 Labs",
+    "Knowledge Base/02 Wiki/Personal/Database/Cosmos DB/07 Advanced",
+    "Knowledge Base/02 Wiki/Personal/Database/Cosmos DB/06 Operations and Security",
+    "Pasted image 20260404185219.png",
+    "Pasted image 20260404185438.png",
+    "Pasted image 20260404185447.png",
+    "Pasted image 20260404185641.png",
+    "Pasted image 20260423214751.png",
+    "Pasted image 20261024231828.png",
+    "Pasted image 20261024231720.png",
+    "Pasted image 20261024231709.png",
+    "Pasted image 20261024231444.png",
+    "Pasted image 20260522120202.png",
+    "Untitled 1.canvas",
+    "Untitled.canvas"
+  ]
+}
