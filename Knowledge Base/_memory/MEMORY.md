@@ -2,6 +2,7 @@
 - [OMP pstack model preferences](omp-pstack-model-preferences.md) — Scout/sonic Luna; implementation/review Sol; routing on.
 - [Browser compositor viewport](omp-browser-compositor-viewport.md) — Verify screenshots within the actual browser window.
 - [Ticket write permission](ticket-writes-require-explicit-permission.md) — Explicit task permission before any ticket writes.
+- [Knowledge-base session commits](knowledge-base-session-commits.md) — Commit + push KB; email xuanhoang30071999@gmail.com.
 
 ## m6-project
 <!-- repos: m6-project, m6 -->
@@ -49,6 +50,7 @@
 - [APFS reminder generation disabled](m6-apfs-page-generation-disabled.md) — Reminder only; preserve other letter/memo triggers.
 - [Future monitoring ref-doc guard](m6-future-monitoring-ref-doc-guard.md) — DEV112897 aligns APFS with AEFS; PRD tree restored.
 - [Monitoring Cosmos write fences](m6-monitoring-cosmos-write-fences.md) — Scoped ref-doc guards; admission before termination.
+- [Shared ref-doc guard scope](m6-shared-ref-doc-guard-scope.md) — Guard current/next monitoring links, not feature types.
 - [FA reconciliation timestamp failure](m6-fa-reconciliation-created-date.md) — DEV Bug1563478; string createdDate blocks child creation.
 - [Worker DEV unit-test idempotency](m6-worker-dev-unit-test-idempotency.md) — DEV PR112592; persisted retry state, not cache call counts.
 - [Worker release integration](m6-worker-release-integration.md) — Rebased release needs feature notification/audit hunks.

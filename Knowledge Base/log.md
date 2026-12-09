@@ -4268,3 +4268,15 @@ Updated [[M6 FM Reassessment Revamp Ticket 1535931]], catalog, [[m6-reassessment
 ## [2026-12-09] Query & Update | Implement confirmed FM Reassessment updates
 
 Updated [[M6 FM Reassessment Revamp Ticket 1535931]], catalog and [[m6-reassessment-clarifications]] for1535931/1563212/1563397/1563424. Four isolated writers and review fixes integrated on one named branch per repository. One UTC selected-PAP state, seven CRA columns, source-specific creation validation, FMAP overdue edits and owned Accept soft deletion with preserved audit are implemented. FE3471pass/build, reference8567pass, actual Core loopback smoke and native authenticated viewer/filter/navigation/scroll proof recorded. Backend4175pass/18skip/one known unchanged-dev Cosmos URL import failure. Removed unrequested generation-journal prototype after review; track GEN-BASELINE-01 instead of claiming retry convergence. No README, worker, production data, deployment or role bypass. PR publication remains pending at this entry.
+
+## [2026-12-09] Query & Update | Publish shared ref-doc guard scope fix
+
+Added [[M6 Shared Ref Doc Guard Scope]], [[m6-shared-ref-doc-guard-scope]] and their index links. Functions DEV[114994](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/114994), head cb29674, follows failing regression commit e24d2d0. Fresh ADO readback verifies Active/non-draft/dev, exactly three files and successful merge computation; auto-complete off. Monitoring capability validation now depends on current/next APFS/AEFS links rather than all shared ref-doc writes. Unlinked CRUD retains conditional transactions and account-default lookup. Focused186/full4189 pass with18 existing skips, scoped lint/syntax and independent invariant review pass. Parent reran actual core HTTP/SDK proof against a disposable Strong emulator and Eventual substitute, including a forced-Session negative control. Unsupported-account proof is substituted, not live Azure. No merge, deployment or tenant data writes.
+
+## [2026-12-09] Query & Update | Require knowledge commits and pushes with personal email
+
+Saved the user's convention in [[knowledge-base-session-commits]] and the global memory index. Commit session-owned knowledge changes and push before ending each session. Use `Hoang Nguyen <xuanhoang30071999@gmail.com>` for both author and committer. This supersedes the earlier commit-only rule and temporary M6 email fallback. Do not include unrelated vault edits, force-push, rewrite shared history or change Git configuration.
+
+## [2026-12-09] Query & Update | Record authorized Obsidian main destination
+
+The user selected `https://github.com/hoangnx30/obsidian`, branch `main`. Its existing history contains the complete vault with knowledge files under `Knowledge Base/`. Local bootstrap history is independent, so publish only session-owned notes and index/log additions from a checkout based on remote main. Preserve existing remote notes and unrelated local memory edits. Inspect tree paths with `git ls-tree --full-tree` when running from a subdirectory. Verify the remote main commit after a normal, non-forced push.
