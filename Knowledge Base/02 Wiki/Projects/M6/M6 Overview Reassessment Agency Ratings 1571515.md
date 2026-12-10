@@ -6,7 +6,7 @@
 
 ## Current delivery scope
 
-The user confirmed production-only scope because DEV is revamping its schema. DEV PR115038 was abandoned on 10-Dec-2026; PRD115044 remains Active, with application code unchanged.
+The user confirmed production-only scope because DEV is revamping its schema. DEV PR115038 was abandoned on 10-Dec-2026. PRD115044 was subsequently completed before the separate Reassessment correction branch was created.
 
 For Processing projects, Overview retains the original FMA records, excluding `createdFrom: fm-reassessment`. The entity reads top-level `agency.controlRiskRating`; the six pillars read top-level `control-risk.riskRating` for the matching agency/category. These are not `publish` fields, so Processing does not promise published-only values. Missing ratings show No Data. This preserves existing production behavior; the Processing regression passed in the recorded PRD suite.
 
@@ -36,7 +36,7 @@ A temporary standalone Angular entry compiled the actual PRD SummaryComponent an
 
 [DEV PR 115038](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115038) was published from `fix/1571515-overview-reassessment` to `dev`, head `26c4036eb918ddeafb3022c315fde065c8f42a34`, then abandoned after the user limited scope to PRD. Its four-file scope and passing 37 focused/3,357 full checks remain historical evidence, not an active DEV delivery. No DEV merge or deployment occurred.
 
-[PRD PR 115044](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115044) targets `prd` from `fix/1571515-overview-reassessment-prd`, head `8fc0b9443ec1a66a5b6badfc08fc1d646efc2142`. Fresh server readback confirms Active/non-draft, successful merge computation and exactly three Overview service/component/spec files. It contains only the regression and production-schema source correction, not DEV's Cost Estimates assertion cleanup. Its screenshot is real-publication local replay. DEV PR115038 now links the production companion and explicitly warns against directly backporting DEV's category schema.
+[PRD PR 115044](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115044) targeted `prd` from `fix/1571515-overview-reassessment-prd`, head `8fc0b9443ec1a66a5b6badfc08fc1d646efc2142`, and is now Completed. It contains exactly three Overview service/component/spec files, only the regression and production-schema correction, not DEV's Cost Estimates assertion cleanup. Its screenshot is real-publication local replay. DEV PR115038 links the production companion and warns against directly backporting DEV's category schema.
 
 ## FIX reporting-year leak on E-054293-001
 
@@ -51,6 +51,23 @@ With Show All on, Reassessment displays both published ratings under 2026. Its a
 **Write-path risk, source-derived inference, not executed.** `confirmFMAControlRiskReassessment` and `updateFMAControlRiskReassessment` at1238-1284 also select the first agency/category record from that mixed-year map. If those editing controls are available, a current-year action can target a different year's record. No Save/Confirm was attempted and no backend write-path exploit is claimed.
 
 Recommended correction is to isolate selected-year ratings and their edit/confirm targets from the all-years mitigation-action list. Keep Show All working for actions; do not blindly year-filter all action sources. This is a separate Reassessment defect, not a reason to undo the Overview source fix. No application code, ticket, PR, data repair or deployment changes were made. Restored the original Show All state after the probe.
+
+## Production-only Reassessment correction
+
+The user authorized the separate fix after the read-only investigation. Branch `fix/reassessment-year-isolation-prd` starts from production `7320168e777724a131ed772c23be640320c45ab1`. Annual FMA, entity and category selectors match project number and selected year for publication, draft, verification and mutation targets. Raw source queries retain their existing Show All scope for action tables and audit identities. No DEV revamp, schema, backend or data migration changes.
+
+Annual assessment availability belongs to category page data before action-plan deduplication, not to the year of the displayed representative or to accordion metadata. The actual parent must bind `pageData().agencies[i].categories[j].hasSelectedYearAssessment`. A loaded-context marker distinguishes a genuinely missing assessment from an unfinished year/project load and disables mutations until ready. Asynchronous FMA source reads capture the requested year before awaiting; discarded completed writes must invalidate stale loaded-context knowledge before that year becomes editable again.
+
+The initial service regression failed with Planning Substantial instead of No Data. A later delayed-source regression reproduced creation under 2025 instead of the requested 2026. Native Chromium replay compiled the actual production parent, expansion component and service against captured FIX risk/action-plan payloads, substituting only external boundaries. It rendered 2026 Planning No Data and Internal Controls Moderate while retaining both actions. Native edit and Confirm persisted only the 2026 Internal Controls record locally and left the 2027 publication unchanged. A synthetic later-year representative of the same action plan retained valid annual controls and still confirmed the 2026 record. These were local intercepted writes, not tenant writes or deployed acceptance.
+
+[PRD PR115137](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115137) is Active/non-draft from `fix/reassessment-year-isolation-prd` to `prd`, head `dcf329bd4b0032091a49d944adb77427820be520`. Server readback confirms six FM Reassessment files and successful merge computation against `7320168e777724a131ed772c23be640320c45ab1`. Regression commit `daaf412a44a288190757abfae99b5fde79825751` precedes the correction commit.
+
+Final full production suite passes 2,418 tests with 24 existing skips. All 13 reporting-year regressions pass, including persisted draft/publication transitions, unavailable contexts, delayed source creation and returning to a context whose newly created identity has not reloaded. The last navigation regression failed before invalidation with two creates instead of one. Production build and scoped ESLint pass; bundle-budget and CommonJS warnings remain. Independent source review found no remaining production mutation-target defect; the retained prototype fixture was corrected to initialize its loaded-context signal, and a separate regression review accepted the final evidence.
+
+A final compiled-service scenario held the source GET, requested a 2026 creation, changed selection to 2025, then released the response. The local persisted record retained year 2026 and project E-054293-001. Temporary source/data/config files were removed and owned browser/server closed. No tenant writes, ticket mutations, merge, data repair or deployment were performed.
+
+**FIX-AGENCY-CREATE-RACE-02, unchanged source-derived risk.** The existing agency-create branch has no per-agency in-flight lock or immediate cached identity before reload. Rapid repeated selections could submit duplicate same-year agency creations. This was not introduced by PR115137 and was not exercised against tenant data. It remains separate from the verified annual-display/targeting defect; no external ticket was created without permission.
+
 
 ## Related knowledge
 
