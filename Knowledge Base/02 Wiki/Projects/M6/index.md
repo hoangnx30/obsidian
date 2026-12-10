@@ -300,7 +300,7 @@
 ## Functions and Pipelines
 
 - [[M6 Cosmos Usage Notes]] - Quan sát helper và SDK M6; kiến thức chung đã chuyển sang [[02 Wiki/Personal/Database/Cosmos DB/index|Personal Cosmos DB]].
-- [[M6 Shared Ref Doc Guard Scope]] - DEV[114994](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/114994),cb29674; three-file current/next-link fix,4189 checks/native HTTP proof, no merge/deploy.
+- [[M6 Shared Ref Doc Guard Scope]] - DEV114994 merged; PRD[115025](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115025),1141b6df; exact3-file backport,170focused/native HTTP proof; full-suite Redis baseline timeout, no PRD merge/deploy.
 
 
 

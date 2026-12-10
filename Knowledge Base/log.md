@@ -4280,3 +4280,7 @@ Saved the user's convention in [[knowledge-base-session-commits]] and the global
 ## [2026-12-09] Query & Update | Record authorized Obsidian main destination
 
 The user selected `https://github.com/hoangnx30/obsidian`, branch `main`. Its existing history contains the complete vault with knowledge files under `Knowledge Base/`. Local bootstrap history is independent, so publish only session-owned notes and index/log additions from a checkout based on remote main. Preserve existing remote notes and unrelated local memory edits. Inspect tree paths with `git ls-tree --full-tree` when running from a subdirectory. Verify the remote main commit after a normal, non-forced push.
+
+## [2026-12-10] Query & Update | Publish isolated ref-doc production backport
+
+Updated [[M6 Shared Ref Doc Guard Scope]], catalog and [[m6-shared-ref-doc-guard-scope]]. DEV114994 is Completed/0ac96e19. Published PRD[115025](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115025),head1141b6df on fix/ref-doc-monitoring-guard-scope-prd from prde864e010. Clean regression/fix cherry-picks preserve exactly three files, not a dev merge. Readback verifies Active/non-draft/prd,head and successful merge computation;auto-complete off. Locked production dependencies0.0.21/4.5.1,170focused/lint/syntax/independent review and parent-rerun production HTTP/SDK native smoke pass. Full3573pass/21skip/one Redis timeout; untouched prd reproduces it. Eventual rejection is substituted; native emulator is Strong. No test weakening,tenant writes,PRD merge or deployment.

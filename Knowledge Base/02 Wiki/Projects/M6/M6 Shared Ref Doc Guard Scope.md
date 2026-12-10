@@ -38,7 +38,7 @@ The initial investigation was read-only. The user then approved implementation a
 
 ## Implementation and DEV PR
 
-[Functions DEV PR114994](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/114994) contains exactly three files: `src/utils/monitoringReferenceGuard.js`, its existing regression test and `README.md`. Branch `fix/ref-doc-monitoring-guard-scope` was published from isolated `/tmp/m6-functions-ref-doc-guard`; the primary checkout was preserved. Regression commit `e24d2d0` precedes fix `cb29674c38ce113dc4b7995a307de3a34ff9ec88`. Fresh ADO readback confirms Active, non-draft, target dev, the exact source commit and successful merge computation. Auto-complete is not enabled.
+[Functions DEV PR114994](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/114994) contains exactly three files: `src/utils/monitoringReferenceGuard.js`, its existing regression test and `README.md`. Branch `fix/ref-doc-monitoring-guard-scope` was published from isolated `/tmp/m6-functions-ref-doc-guard`; the primary checkout was preserved. Regression `e24d2d0` precedes fix `cb29674`. Initial readback was Active/non-draft/dev; fresh readback on 2026-12-10 confirms Completed, merged into dev as `0ac96e19`.
 
 The fix scopes `assertSupported` to the union of current and next links, retains the core/ref-doc boundary, and uses account-default consistency for the initial lookup. Existing conditional transaction semantics are unchanged. No type-specific exemptions, UI/worker changes, configuration changes or data migration.
 
@@ -47,5 +47,13 @@ Observed regression results are three failures before the fix, then 186 focused 
 Parent reran `bash /tmp/ref-doc-runtime-smoke.sh` successfully. Real core-handler loopback HTTP with actual shared Cosmos helpers and SDK passed FC/FMC create-only, ordinary create/upsert, metadata PATCH, soft delete and physical DELETE against a disposable Strong-consistency emulator. The Eventual substitute separately reproduced baseline409, allowed corrected unlinked CRUD and rejected linked APFS/AEFS mutations. Reintroducing the initial forced Session read in an in-memory source copy made the driver fail400, proving the consistency-option regression check. External role/rule/Redis/SignalR boundaries were substituted; no deployed Azure authentication or replication claim. Smoke containers and HTTP servers were cleaned up.
 
 No merge, deployment or live tenant upload was performed. PR CI is not certified. This focused change does not certify separate pre-existing manual monitoring-deletion paths.
+
+## Production backport on 2026-12-10
+
+[PRD PR115025](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115025) uses `fix/ref-doc-monitoring-guard-scope-prd`, head `1141b6df757df03715f95bd4e939bcb05c2e394a`, based on prd `e864e010`. Regression cherry-pick `5ad7a102` precedes the clean fix/docs cherry-pick. No dev merge or unrelated production change. ADO readback verifies Active/non-draft/prd, exact same three paths and successful merge computation. No auto-complete, merge or deployment.
+
+Production lock dependencies common-api-ts0.0.21/Cosmos4.5.1 were installed independently of DEV. Regression reproduced three failures before the fix; production guard/core/Cosmos suites pass170 tests. Syntax, scoped ESLint and independent production-wiring review pass. Full3573pass/21existing skips/one Redis fake-timer timeout; the exact Redis suite on unmodified prd reproduces the same timeout. No assertion, skip or timeout was changed.
+
+Parent reran `bash /tmp/prd-ref-doc-runtime-smoke.sh`. Actual production core, Cosmos adapter and locked SDK passed native persisted FC/FMC CRUD on a disposable Strong emulator. Eventual substitution separately proves baseline409, corrected unlinked CRUD and linked-write rejection. Forced-Session negative control produces400 instead of200. Roles/rules/Redis are substitutes; native Eventual and deployed auth/replication/provider behavior are not certified. Own containers and HTTP servers were cleaned up.
 
 Related [[M6 Cosmos Usage Notes]], [[M6 APFS AEFS Audited Core Deletion Feasibility]], [[M6 FMAP FSMA Supporting Document Audit Trail]] and [[M6 Cost Estimates Requirements Review 1560863]].
