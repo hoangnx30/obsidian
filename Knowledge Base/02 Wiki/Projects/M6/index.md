@@ -8,6 +8,8 @@
 
 - [[M6 OrbStack to Kiri Docker Migration 2026-12-07]] - Kiri Cosmos rollback completed for M3/M6 original images; both ready on PG16 with persisted volumes; unused PG18 volume/backups deleted by request.
 
+- [[M6 PRD to DEV Synchronization 2026-12-10]] - Conflict-free DEV PRs115035/115036/115032; full suites and Redis/audit native proof, production untouched.
+
 - [[M6 PRD to DEV Synchronization 2026-11-18]] - Four merge/prd→dev PRs111844/111845/111840/111846; semantic resolutions, full suites and local Temporal replay.
  
 - [[M6 Mary Bernus Production App Roles]] - Azure CLI verification: viewers, readers and reviewers via groups on 2026-10-30.
