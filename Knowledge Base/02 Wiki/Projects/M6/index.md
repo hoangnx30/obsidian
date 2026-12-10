@@ -72,7 +72,7 @@
 
 
 ## Workflows
-- [[M6 Overview Reassessment Agency Ratings 1571515]] - Administration agency/entity and six pillar publications; Processing preserved, local rendered proof and SSO limit.
+- [[M6 Overview Reassessment Agency Ratings 1571515]] - DEV115038/PRD115044 use their own publication schemas; authenticated repro, real-payload UI replay and full suites pass.
 - [[M6 Workflow Task Notification Linkage Audit 2026-12-03]] - Production frontend114551/API114552 target prd; worker114550 targets main. Feature-only4/33/18-file ports retain legacy FE reads; production checks/native equivalence/reviews pass. No merge/deploy/backfill.
 - [[M6 Cost Estimates Administration Active Trigger]] - Cost Estimates supports initialization for Administration/Active projects, subject to financing, Loan Closed, applicability, primary FMS and deduplication checks.
 - [[M6 Reassessment Sources and Frozen Action Tables 1554921 1556152]] - Action-table freeze/headings integrated into existing reassessment PRD111833 at3d3e8cfc9; standalone112600 retained. Native/build/11checks pass; existing UCSR suite failure explicitly recorded.

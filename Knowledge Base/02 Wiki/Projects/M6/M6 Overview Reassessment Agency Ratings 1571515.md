@@ -6,11 +6,11 @@
 
 ## Root cause and correction
 
-`SummaryComponent.loadAgencies` always called original-FMA `getAgencies` and `getControlRisks`, whose filters explicitly exclude `fm-reassessment`. Annual reassessment stores entity publication in `core/agency.publish.controlRiskRating` and pillar publications in `categoryAssessments[categoryId].publish.riskRating`, not legacy action records.
+`SummaryComponent.loadAgencies` always called original-FMA `getAgencies` and `getControlRisks`, whose filters explicitly exclude `fm-reassessment`. Both schemas publish the entity rating in `core/agency.publish.controlRiskRating`. DEV publishes pillars in `agency.categoryAssessments[categoryId].publish.riskRating`; the authenticated production sample still publishes them on annual `core/control-risk.publish.riskRating` records. A direct DEV backport would not restore the production pillars.
 
-`ProjectOverviewService.loadAgencyRatings` selects the source by project stage and returns agency-keyed entity/category rating codes. Administration uses published annual agency records, with current-year eligibility and independent latest-publication selection per field. It reuses `buildPublishedCategoryLookup`. Drafts, other projects, deleted records and future years cannot supply official ratings. Processing retains original-FMA reads. Both rendered country layouts share the corrected projection. No backend, workflow, reference, schema or data-write changes.
+`ProjectOverviewService.loadAgencyRatings` selects the source by project stage and returns agency-keyed entity/category rating codes. Each branch uses its existing schema, without a compatibility fallback or migration. The DEV variant reuses `buildPublishedCategoryLookup`; the PRD variant reads published agency/control-risk records. Both select the latest eligible publication independently per field, exclude drafts, other projects, deleted records and future years, and retain original-FMA reads for Processing. Both country layouts share the corrected projection. No backend, workflow, reference or schema changes.
 
-## Verification observed
+## DEV verification observed
 
 The original actual-component regression failed with `entity = null` versus `Moderate` and all six `pillars = null` versus `Low`. After correction, six agency-source regression scenarios plus eight shared selector/publication checks passed, 14 total. Production Angular build and scoped ESLint passed. Build emitted bundle-budget and CommonJS warnings.
 
@@ -18,11 +18,19 @@ A throwaway standalone Angular entry compiled the actual SummaryComponent and Pr
 
 The initial full frontend suite completed with 3,356 passes, 17 skips and one failure in the existing `fm-activity-workflow.service.spec.ts:314`. It expected the pending banner to contain `pending`, while the current message says `Processing update. If the update does not reflect shortly, click Refresh.` Removed only that wording assertion; durable cancellation, actor correlation and refresh assertions remain. The subsequent full suite passed 3,357 tests with 17 skips. Cost Estimates production code is unchanged.
 
-Production navigation requires ADB SSO. The relay is unavailable and the persistent Chrome DevTools profile is already owned by another browser. An agent-opened visible login tab was left for user authentication. Live production acceptance is unverified; no deployment or production-data change occurred.
+Authentication subsequently completed in the agent-opened visible browser. Live Overview reproduces No Data for the entity and all six pillars. Live Reassessment shows Moderate for the entity, Substantial for Internal Controls & Internal Audit, and Low for the other five pillars. Its successful agency and control-risk responses confirm reporting year 2026 and the production schema above. Nine control-risk rows include three unpublished draft duplicates; skipping those is necessary to retain the six official publications.
+
+## Production verification
+
+On a separate branch from `origin/prd`, the actual-component regression first reported four failures and two passes, including null versus the published values and draft leakage. The corrected suite passes all six scenarios. The full PRD frontend suite passes 2,407 tests with 24 skips. Production build and scoped ESLint pass with bundle-budget and CommonJS warnings.
+
+A temporary standalone Angular entry compiled the actual PRD SummaryComponent and ProjectOverviewService and replayed only selected fields captured from the authenticated sample-project responses. Both country layouts render entity Moderate and pillars Low, Low, Low, Substantial, Low, Low in the correct category order. This is real-payload local rendering, not a deployed-fix acceptance claim. Temporary entry/config files were removed; no production data repair or deployment occurred.
 
 ## Review delivery
 
 [DEV PR 115038](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115038) is Active/non-draft from `fix/1571515-overview-reassessment` to `dev`, with head `26c4036eb918ddeafb3022c315fde065c8f42a34`. Server readback confirms exactly four frontend files and a successful merge computation. The regression commit precedes the source correction; the stale-wording deletion has its own commit. Final committed focused checks pass 37 tests, production build and scoped ESLint. The PR includes a screenshot labeled as actual-component rendering with synthetic data. No merge, deployment or CI-green verdict is claimed.
+
+[PRD PR 115044](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115044) targets `prd` from `fix/1571515-overview-reassessment-prd`, head `8fc0b9443ec1a66a5b6badfc08fc1d646efc2142`. Fresh server readback confirms Active/non-draft, successful merge computation and exactly three Overview service/component/spec files. It contains only the regression and production-schema source correction, not DEV's Cost Estimates assertion cleanup. Its screenshot is real-publication local replay. DEV PR115038 now links the production companion and explicitly warns against directly backporting DEV's category schema.
 
 ## Related knowledge
 

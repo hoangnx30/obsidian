@@ -4292,3 +4292,7 @@ Added [[M6 PRD to DEV Synchronization 2026-12-10]]. Created frontend115035, Func
 ## [2026-12-10] Query & Update | Fix Overview reassessment agency ratings
 
 Added [[M6 Overview Reassessment Agency Ratings 1571515]] and its catalog link. DEV PR115038 corrects Administration agency entity/six-pillar sources, preserves Processing and excludes drafts. Regression precedes source fix; four-file scope includes one stale banner-wording assertion deletion. Full3357pass/17skip, final37focused, production build/scoped lint and actual-component Chrome rendering pass. Synthetic-input screenshot is in the PR. Live tenant acceptance remains SSO-blocked; no merge/deploy/data repair.
+
+## [2026-12-10] Query & Update | Verify production Overview publication schema
+
+Updated [[M6 Overview Reassessment Agency Ratings 1571515]] after authentication completed. Live sample E-045371-007 reproduces seven No Data values; Reassessment publishes entity Moderate, Internal Controls Substantial and five Low pillars. Production stores pillars in control-risk, unlike DEV's agency.categoryAssessments. Published separate PRD115044, head8fc0b944, exact3files/Active/non-draft/successful merge computation; DEV115038 links and warns against direct backport. PRD2407pass/24skip, six regressions, build/lint and real-payload local rendering pass. No migration, repair, merge or deployment.
