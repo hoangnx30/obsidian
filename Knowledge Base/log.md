@@ -4300,3 +4300,7 @@ Updated [[M6 Overview Reassessment Agency Ratings 1571515]] after authentication
 ## [2026-12-10] Query & Update | Limit Overview rating fix to production
 
 The user confirmed PRD-only scope because DEV is revamping its schema. Abandoned DEV115038; PRD115044 remains Active at8fc0b944 with unchanged application code. Recorded Processing's original-FMA top-level agency.controlRiskRating/control-risk.riskRating mapping, including No Data for missing ratings and no published-only guarantee. Existing recorded Processing regression passes; no new code, merge or deployment.
+
+## [2026-12-10] Query & Update | Diagnose FIX reassessment reporting-year leakage
+
+Updated [[M6 Overview Reassessment Agency Ratings 1571515]] with FIX-YEAR-LEAK-01. Authenticated E-054293-001 selects2026 but Show All includes a2027 Planning/Substantial publication alongside2026 Internal Controls/Moderate. Turning Show All off restores year eq2026 and Planning No Data; Overview already matches the correct year boundary. Source traces the dropped year filter and yearless agency/category map. Edit/confirm wrong-year targeting is a source-derived risk, not exercised. Read-only browser/API investigation; original filter restored, no application/ticket/PR changes or record-edit actions attempted.

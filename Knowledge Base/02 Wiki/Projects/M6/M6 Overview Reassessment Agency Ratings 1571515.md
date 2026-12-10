@@ -38,6 +38,20 @@ A temporary standalone Angular entry compiled the actual PRD SummaryComponent an
 
 [PRD PR 115044](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115044) targets `prd` from `fix/1571515-overview-reassessment-prd`, head `8fc0b9443ec1a66a5b6badfc08fc1d646efc2142`. Fresh server readback confirms Active/non-draft, successful merge computation and exactly three Overview service/component/spec files. It contains only the regression and production-schema source correction, not DEV's Cost Estimates assertion cleanup. Its screenshot is real-publication local replay. DEV PR115038 now links the production companion and explicitly warns against directly backporting DEV's category schema.
 
+## FIX reporting-year leak on E-054293-001
+
+Read-only investigation of [FIX Reassessment](https://fix.m6.sovops.adb.org/projects/E-054293-001/fm-reassessment) after the user's display report. Authentication completed before inspection. Reporting Year is 2026 and Show All initially checked.
+
+For Ministry of Health, `core/control-risk` returns exactly two reassessment records: Internal Controls & Internal Audit has year 2026 and published Moderate; Planning and Budgeting has year 2027 and published Substantial. There are no reassessment `core/fma` or `core/agency` records. Therefore missing entity/overall/project ratings are consistent with the API, not proof of another mapping failure.
+
+With Show All on, Reassessment displays both published ratings under 2026. Its agency/FMA/control-risk filters omit `year`. With Show All off, the requests include `year eq 2026`; Planning becomes No Data and Internal Controls remains Moderate. A browser assertion verified those values. The same project's FIX Overview also shows Planning No Data and Internal Controls Moderate. Its queries use reassessment sources. Do not make Overview display the future-year publication merely to match the leaking Reassessment display.
+
+**FIX-YEAR-LEAK-01, verified display defect.** The PRD source's `buildFmReassessmentFilter` in `fm-reassessment.service.ts:184-195` returns its base without the reporting-year condition whenever `showAllMitigationActions` is true. `loadPageDataWhenReady` uses it for all three assessment containers. The rating projection at427-428 and the shared control-risk map key include agency/category but not year. Show All consequently expands rating years as well as mitigation actions.
+
+**Write-path risk, source-derived inference, not executed.** `confirmFMAControlRiskReassessment` and `updateFMAControlRiskReassessment` at1238-1284 also select the first agency/category record from that mixed-year map. If those editing controls are available, a current-year action can target a different year's record. No Save/Confirm was attempted and no backend write-path exploit is claimed.
+
+Recommended correction is to isolate selected-year ratings and their edit/confirm targets from the all-years mitigation-action list. Keep Show All working for actions; do not blindly year-filter all action sources. This is a separate Reassessment defect, not a reason to undo the Overview source fix. No application code, ticket, PR, data repair or deployment changes were made. Restored the original Show All state after the probe.
+
 ## Related knowledge
 
 - [[M6 Project Workflows]]
