@@ -4296,3 +4296,7 @@ Added [[M6 Overview Reassessment Agency Ratings 1571515]] and its catalog link. 
 ## [2026-12-10] Query & Update | Verify production Overview publication schema
 
 Updated [[M6 Overview Reassessment Agency Ratings 1571515]] after authentication completed. Live sample E-045371-007 reproduces seven No Data values; Reassessment publishes entity Moderate, Internal Controls Substantial and five Low pillars. Production stores pillars in control-risk, unlike DEV's agency.categoryAssessments. Published separate PRD115044, head8fc0b944, exact3files/Active/non-draft/successful merge computation; DEV115038 links and warns against direct backport. PRD2407pass/24skip, six regressions, build/lint and real-payload local rendering pass. No migration, repair, merge or deployment.
+
+## [2026-12-10] Query & Update | Limit Overview rating fix to production
+
+The user confirmed PRD-only scope because DEV is revamping its schema. Abandoned DEV115038; PRD115044 remains Active at8fc0b944 with unchanged application code. Recorded Processing's original-FMA top-level agency.controlRiskRating/control-risk.riskRating mapping, including No Data for missing ratings and no published-only guarantee. Existing recorded Processing regression passes; no new code, merge or deployment.
