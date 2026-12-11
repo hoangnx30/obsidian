@@ -163,3 +163,13 @@ Created [DEV115228](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functi
 Publication used an isolated worktree and `npm ci --ignore-scripts` from the target lockfile, installing common-api-ts0.0.21 instead of the original workspace0.0.20. The three implementation/test files match the previously verified files byte-for-byte. Target-based focused48checks and scoped lint pass. Target-based full coverage run reports4,192pass/18skip/17fail in fmReassessmentSourceRules, plus patchData import Invalid URL; global coverage75.07/64.96/76.42/77.92 remains below thresholds. PR description records these limits without claiming CI green or weakening checks.
 
 Durable memory now forbids invalidating retained monitoring entries and requires warm/cold list checks. No merge, deployment, production reset or historical data/cache repair was performed. The original workspace changes were preserved.
+
+## PRD PR115235 published, 2026-12-11
+
+Fresh ADO readback confirms DEV115228 completed on2026-12-11T03:26:57Z as merge171f77ce17ccfc53c6375dea46c020e920e10f72. This was observed, not merged by this agent.
+
+Created [PRD115235](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115235) from `fix/monitoring-keep-cache-prd-20261211` to `refs/heads/prd`, based on4279d911f9c1f9c5d036c88bf6a8924834210902. Head22e36b147c6d1725c020ba892ae768f112bd76c0. Fresh ADO readback confirms Active/non-draft, successful merge preview, no auto-complete and exactly the same four-file scope. The fix was applied independently of unrelated DEV changes; implementation/regression files match DEV7ea9f727 byte-for-byte.
+
+Installed locked PRD dependencies and ran48focused tests plus scoped ESLint successfully. Full PRD coverage run has3,579pass/21skip/1failure: redis client-readiness test exceeds5seconds. Global coverage73.51/62.76/74.84/76.16 is below configured thresholds. The PR description records these results without claiming full green or changing tests/thresholds. Real-Redis evidence belongs to the identical implementation verified earlier, not a new live-production run.
+
+No PRD merge, deployment, auto-complete, production reset or historical cache/data repair was performed.

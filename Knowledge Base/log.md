@@ -4328,3 +4328,7 @@ Keep publishes persisted reset records; only Delete HDELs monitoring. Accepted r
 ## [2026-12-11] Query & Update | Publish monitoring Keep cache fix to DEV
 
 Published [[M6 Monitoring Cleanup Preserve Item Option]] as Active/non-draft [DEV115228](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115228), head7ea9f727 on fix/monitoring-keep-cache-20261211 from latest DEV50f071ae. ADO readback confirms dev target and exact four-file scope; no auto-complete. Locked target dependencies/common-api-ts0.0.21 installed;48focused checks/lint pass, full4,192pass/18skip/17source-rule failures plus patchData import failure and coverage below thresholds. Updated durable memory from invalidation to atomic existing-hash refresh. No merge/deploy/data repair; original workspace retained.
+
+## [2026-12-11] Query & Update | Publish production monitoring Keep cache backport
+
+Updated [[M6 Monitoring Cleanup Preserve Item Option]] with observed DEV115228 completion171f77ce and Active/non-draft [PRD115235](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115235). Isolated fix-only branch from PRD4279d911, head22e36b14; fresh readback confirms prd target, four files, successful merge preview and no auto-complete.48focused checks/lint pass with locked PRD dependencies; full3,579pass/21skip/1Redis-readiness timeout and coverage below thresholds. No expectations/threshold changes, PRD merge/deploy or data/cache repair.

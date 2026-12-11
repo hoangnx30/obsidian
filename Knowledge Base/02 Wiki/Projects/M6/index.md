@@ -316,7 +316,7 @@
 - [[M6 E-046122-003 APFS Historical Delete Diagnosis]] - Earlier-rule diagnosis: persisted dates/opinion were hidden by workflow-based mapping; superseded by the later raw status-OR deletion policy.
 - [[M6 APFS AEFS Monitoring Delete Action]] - Current deletion policy, missing-status eligibility update and REG FY2025 diagnosis: FM Team access, universal date/opinion guard with not-submitted opinion defaults excluded, fiscal-year split and historical status OR, eOps advisory on the Actions header info icon only, and dev/prd PRs.
 
-- [[M6 Monitoring Cleanup Preserve Item Option]] - DEV[115228](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115228),7ea9f727; four-file atomic Keep fix.48focused/8Redis checks pass; full rule/import/coverage gates fail. No deploy/repair.
+- [[M6 Monitoring Cleanup Preserve Item Option]] - DEV115228 completed; PRD[115235](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115235),22e36b14 is Active. Four-file atomic Keep fix;48focused checks pass, full Redis-timeout/coverage limits. No PRD deploy/repair.
 
 - [[M6 Cosmos Nested Patch Paths]] - Cosmos patch JSON paths target nested array fields; parent existence and positional index requirements.
 
