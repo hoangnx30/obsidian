@@ -302,7 +302,7 @@
 
 ## Functions and Pipelines
 
-- [[M6 E2E Cosmos Data Export]] - DEV PR115239 adds selectable read-only JSON export in Utils; 50 tests, build/typecheck and browser download proof, no tenant export.
+- [[M6 E2E Cosmos Data Export]] - DEV115239 corrected at449c2aa with backend utils/get-data and React caller;150handler/50app checks and real Cosmos emulator downloads pass, no deploy.
 - [[M6 Cosmos Usage Notes]] - Quan sát helper và SDK M6; kiến thức chung đã chuyển sang [[02 Wiki/Personal/Database/Cosmos DB/index|Personal Cosmos DB]].
 - [[M6 Shared Ref Doc Guard Scope]] - DEV114994 merged; PRD[115025](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115025),1141b6df; exact3-file backport,170focused/native HTTP proof; full-suite Redis baseline timeout, no PRD merge/deploy.
 

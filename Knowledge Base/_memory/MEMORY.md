@@ -37,7 +37,7 @@
 - [PRD to DEV synchronization](m6-prd-dev-sync.md) — Four repos, worker project and in-progress merge safety.
 - [Task notification lifecycle](m6-task-notification-lifecycle.md) — Recipient feed, categories and PRD browser diagnosis.
 - [SharePoint ad-hoc utility](m6-sharepoint-adhoc-utility.md) — DEV/REG deployed459502/459503; OneDeploy terminal proof.
-- [E2E Cosmos export](m6-e2e-cosmos-export.md) — Utils JSON download via existing migration read endpoint.
+- [E2E Cosmos export](m6-e2e-cosmos-export.md) — Backend utils/get-data; actual SDK and emulator proof.
 - [Regional Focal cache and notifications](m6-regional-focal-cache-refresh.md) — Restore assigned/unassigned FYI; preserve cache fixes.
 - [ML full replacement and review reopening](m6-ml-section-c-stale-tail.md) — PRD110791/110792; C export; lookup-label fallback.
 - [APFS AEFS review audit labels](m6-review-audit-subsection-labels.md) — PRD110791; subsection labels, docs and ML notice.

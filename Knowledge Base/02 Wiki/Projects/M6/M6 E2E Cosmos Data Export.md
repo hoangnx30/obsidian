@@ -2,48 +2,60 @@
 
 ## Goal and delivery
 
-Export all documents from a user-selected Cosmos database and container through the internal e2e app.
+Export all documents from a user-selected Cosmos database and container through a backend Utils operation and the internal e2e app.
 
 - Repository: `m6-functions`.
 - [DEV PR 115239](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115239).
 - Source branch: `feat/e2e-cosmos-export`.
-- Commit: `9afd8d6b4e6f15f8b75925f18b8bef2874087540`.
-- PR readback confirmed Active, non-draft, target `dev`, and exactly four files under `internal/e2e-app`.
-- No merge, deployment, production read, or data mutation was performed.
+- Corrected head: `449c2aa364ab5871c75eeddd0678778803ee2091`.
+- PR readback confirmed Active, non-draft, target `dev`, exactly six changed files, and no auto-complete enabled.
+- No merge, deployment, or tenant read/write was performed. Synthetic documents were created only inside a disposable local Cosmos emulator.
 
 ## Usage
 
-1. Open **Utils** and select **Export Cosmos Data**.
-2. Select the source environment under **Connection settings**.
-3. Choose a database suggestion or enter its exact name. Enter the exact container name.
-4. Save the environment's bearer token in **Access Tokens** when required.
-5. Click **Export Cosmos Data** and review the source and document count.
-6. Click **Save JSON**.
+1. Deploy the updated Functions `utils` handler to the selected environment.
+2. Open **Utils** and select **Export Cosmos Data**.
+3. Select the source environment under **Connection settings**.
+4. Choose a database suggestion or enter its exact name. Enter the exact container name.
+5. Save an allowed internal developer's bearer token in **Access Tokens** for deployed environments.
+6. Click **Export Cosmos Data** and review the source and document count.
+7. Click **Save JSON**.
 
-The download is a JSON array of raw documents with Cosmos metadata. Empty containers export `[]`. API failures or malformed responses do not produce a download. Existing default tool selection remains **Sync Redis Cache**.
+The download is a JSON array of raw documents with Cosmos metadata, including soft-deleted documents. Empty containers export `[]`. API failures do not produce a download. Existing default tool selection remains **Sync Redis Cache**.
 
-## Implementation
+## Backend contract
 
-`app/routes/utils/export-cosmos-data.tsx` owns the request adapter, fields, result, and Blob download. `app/routes/utils.tsx` registers the tool and action. Logic tests and usage instructions are in `tests/export-cosmos-data.test.mjs` and the existing README.
+`POST /api/utils/get-data` accepts JSON `{ "db": "core", "container": "project" }`.
 
-The adapter reuses `POST /migration/get-data?db=...&container=...`. Existing server-side environment presets supply the migration function key. The browser's shared token provider supplies the bearer token. No new endpoint, dependency, Cosmos credentials, or connection configuration is introduced. Database/container values use `URLSearchParams`.
+The operation in `src/functions/internal-dev/utils.js` runs the existing `assertInternalDevUser` before parsing or Cosmos access. It validates non-empty string names and reuses `getDatabase` and `getContainer` for the existing Cosmos connection. A raw SDK `SELECT * FROM c` and `fetchAll()` preserve complete document fields.
+
+Success returns `{ success: true, db, container, count, records }`. Invalid JSON or invalid scope returns HTTP400. Existing caller checks return401/403. Cosmos failures return500 rather than a successful empty export. The operation does not create databases/containers, mutate documents, or refresh Redis.
+
+The e2e adapter posts JSON to `/utils/get-data` with the selected environment's server-side `utilsFunctionsKey`. It does not use `migrationFunctionsKey` for this export. No dependency or Cosmos credentials are added to the React app.
 
 See [[M6 E2E App Shared Access Tokens]], [[M6 Cosmos Usage Notes]], and [[M6 Upsert Data E2E]].
 
+## Correction history
+
+The initial head `9afd8d6b` added only React tooling and reused `migration/get-data`. The user explicitly required a backend Utils operation, so that implementation did not meet the request. Its fixture-only browser smoke did not prove the requested backend existed. The metadata claim was also unsupported because migration's `getRecords` helper strips underscore-prefixed metadata.
+
+The corrected head adds the requested operation, changes its only export caller and function key, and retains focused handler tests. The existing migration operation remains unchanged for its other callers. This supersedes the earlier migration-based design and memory.
+
 ## Verification
 
-- `node --test tests/*.test.mjs`: 50 passed, including three export boundary tests.
-- `npm run typecheck`: passed.
-- `npm run build`: passed.
-- Built-app browser smoke used a local HTTP fixture, not a real tenant. Downloaded JSON bytes preserved Unicode, nested objects, false/zero/null values, metadata, and every fixture document.
-- Empty export downloaded `[]`. HTTP 403 and malformed API responses displayed errors and removed Save JSON.
-- Server-side observations confirmed encoded database/container values and the selected environment's migration key and bearer token.
-- The final build retained the existing default tool and exported a second selected database/container.
-- The PR contains a screenshot. Attachment bytes were downloaded and compared with the original PNG.
-- Temporary smoke services and the owned browser tab were stopped. The smoke server script was removed.
+- New handler tests failed before implementation. Valid scope returned400 instead of200 records, and malformed JSON escaped as a SyntaxError.
+- All27 internal Utils handler suites passed,150tests, including13new get-data cases.
+- Scoped ESLint and Prettier checks passed.
+- E2E app tests passed,50tests. Typecheck and build passed.
+- An actual-source HTTP bridge loaded the real handler, real authorization helper, real Cosmos connection helpers, and real Cosmos SDK against disposable emulator `vnext-EN20261123`. Unrelated integrations were isolated by the driver; the full Azure Functions host was not started.
+- Native checks covered full metadata, invalid scope/JSON,401/403, empty and selected containers, missing-container failure, and unchanged documents after reads.
+- The built React app called that bridge using its Utils key. A deliberately wrong migration key and no migration endpoint caught regressions to the old route.
+- Downloaded JSON matched direct SDK results, including Cosmos-generated `_rid`, `_etag`, `_ts`, nested/falsy values, Unicode, and a soft-deleted document. Empty download was `[]`; switching containers exported the other container; missing-container failure removed Save JSON.
+- The PR contains `cosmos-export-emulator.png`; uploaded attachment bytes were downloaded and compared exactly.
+- The owned browser and smoke services were stopped. The disposable emulator container was stopped and auto-removed, including its synthetic dataset.
 
 ## Limits
 
-The existing API and browser buffer the full container. Large containers can exceed memory, response-size, or timeout limits. Concurrent writes mean this is not a transactionally consistent backup. Exported files can contain sensitive data and must not be committed.
+The backend and browser buffer the full container. Large containers can exceed memory, response-size, or timeout limits. Concurrent writes mean this is not a transactionally consistent backup. Exported files can contain sensitive data and must not be committed.
 
-The local toolchain warned that Node 22.14.0 is below React Router's required 22.22.0 and that `envFile` is deprecated. Commands passed despite those warnings. Live Cosmos export, SSO acceptance, and PR CI were not certified.
+The local toolchain warned that Node22.14.0 is below React Router's required22.22.0 and that `envFile` is deprecated. Commands passed despite those warnings. Tenant SSO, full Functions-host operation, deployment, and PR CI were not certified.
