@@ -4308,3 +4308,23 @@ Updated [[M6 Overview Reassessment Agency Ratings 1571515]] with FIX-YEAR-LEAK-0
 ## [2026-12-10] Query & Update | Correct PRD Reassessment annual ratings
 
 Updated [[M6 Overview Reassessment Agency Ratings 1571515]] with [PRD115137](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6/pullrequest/115137), head dcf329bd4b0032091a49d944adb77427820be520. Annual rating/verification/write selectors now use project and reporting year while raw actions/audit retain Show All scope. Recorded pre-dedup control availability, loaded-context guards, captured creation year and invalidation after discarded saves. All13 annual regressions and2,418 full tests pass with24 existing skips; build/lint pass with existing warnings. Native actual-parent replay proves correct2026 badges, local edit/Confirm isolation and dedupe controls; compiled delayed-source creation retains2026 after navigation to2025. Separate unchanged agency-create race recorded as source-derived risk. Updated Overview115044 to Completed. No ticket writes, tenant repair, merge or deployment.
+
+## [2026-12-11] Query & Update | Recheck monitoring item preservation
+
+Updated [[M6 Monitoring Cleanup Preserve Item Option]] and its catalog entry. Fetched PRD4279d911 and confirmed local e2e action/adapter plus cleanup helper/constants match PRD. Eight isolated actual-source checks cover APFS/AEFS checked, unchecked, absent and invalid-string flags. Checked retains monitoring identity/audit and resets submission fields; unchecked or absent deletes; string true returns400. No checked-mode deletion reproduced. No application edits or live mutations.
+
+## [2026-12-11] Query & Update | Capture actual monitoring Keep request
+
+User selected unauthenticated local capture. Actual browser form, running e2e-app5173 and temporary capture-only API7071 produced cleanApfsMonitoringItem JSON with boolean keepMonitoringItems=true. Receiver returns409 and executes no cleanup. Exact captured body replayed through PRD4279d911 source retains the sample with response200. Sanitized session evidence saved; receiver stopped and owned tab closed.
+
+## [2026-12-11] Query & Update | Reproduce Keep monitoring cache disappearance
+
+Recorded MON-KEEP-CACHE-01 in [[M6 Monitoring Cleanup Preserve Item Option]]. Actual PRD cleanup unconditionally HDELs retained monitoring IDs; collection fallback trusts nonempty Redis hashes. APFS/AEFS scenarios against disposable Redis7.4.12 prove Cosmos retains M1/M2 while list returns only M2 with zero Cosmos reads; direct-ID fallback/backfill restores M1. Earlier cleanup-only proof missed the read path. Disposable container removed; no production probe.
+
+## [2026-12-11] Query & Update | Fix Keep monitoring cache visibility locally
+
+Keep publishes persisted reset records; only Delete HDELs monitoring. Accepted reviewer cold-cache finding led to opt-in atomic existing-hash publication in shared setCacheSafe; default callers unchanged. Warm/cold failing-before regressions now pass48focused checks.8real Redis scenarios plus multi-record publication, scoped lint and syntax pass. Original-workspace full coverage run has4,145pass/18skip but patchData import Invalid URL and global coverage gates fail. README updated; temporary containers removed.
+
+## [2026-12-11] Query & Update | Publish monitoring Keep cache fix to DEV
+
+Published [[M6 Monitoring Cleanup Preserve Item Option]] as Active/non-draft [DEV115228](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115228), head7ea9f727 on fix/monitoring-keep-cache-20261211 from latest DEV50f071ae. ADO readback confirms dev target and exact four-file scope; no auto-complete. Locked target dependencies/common-api-ts0.0.21 installed;48focused checks/lint pass, full4,192pass/18skip/17source-rule failures plus patchData import failure and coverage below thresholds. Updated durable memory from invalidation to atomic existing-hash refresh. No merge/deploy/data repair; original workspace retained.

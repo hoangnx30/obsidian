@@ -109,3 +109,57 @@ The complete `reset-monitoring-item.tsx`, shared HTTP helpers, `apfsAefsUtil.js`
 One relevant access difference exists in `src/functions/internal-dev/utils.js`. DEV returns the developer-allowlist denial for every utility. PRD exempts the two item-cleanup endpoints from a403 developer denial, while retaining other authentication failures. Four isolated actual-handler/helper scenarios confirm developer-allowed callers keep the AEFS item on both branches. A developer-denied caller receives403 without cleanup on DEV, but200 with item retained and reviews removed on PRD. This access difference does not change `keepMonitoringItems` semantics.
 
 Other route differences add PC-tagging migration and SharePoint multipart handling on DEV. Cosmos utility changes include formatting and PATCH ETag handling; keep-mode reset uses upsert, not that PATCH path. Both branches retain the same missing/false-flag deletion default. No source edits or live operation were performed. See [[M6 SharePoint File Utility Ticket 1554923]] for the separate multipart regression.
+
+## Local e2e-app versus current PRD, 2026-12-11
+
+Fetched `origin/prd` at `4279d911f9c1f9c5d036c88bf6a8924834210902`. The local checkout remains on `dev`; no checkout or application edit was made. Local `runDeleteMonitoringItem`, `runDeleteMonitoringItemOp`, the complete cleanup helper and financial-accounting constants match current PRD source exactly. The local Utils page responds at `http://localhost:5173/utils`.
+
+Executed the actual local TypeScript action, request adapter and HTTP response parser against the actual PRD JavaScript handler and cleanup helper in isolated VM contexts. Cosmos, Redis, authentication and Temporal boundaries use in-memory substitutes. All eight APFS/AEFS scenarios pass. Checked multipart forms send boolean true, retain M1 and its monitoring audit, preserve identity/due date/isActive, clear configured submission fields, remove the related review/workflow/task/notification/job and terminate the selected simulated execution. Sibling M2 and its review survive. Unchecked forms send false and delete M1. Direct requests omitting the flag also delete M1; string `"true"` returns400 without deleting it.
+
+This does not reproduce checked-mode deletion. The confirmed hazard is the destructive default: the checkbox starts unchecked, and false or absent flags select deletion. This is not evidence that the user's incident submitted false. Keep mode resets13 fields rather than preserving the complete record unchanged. It does not restart a workflow.
+
+No browser interaction, authenticated production request, deployed-package inspection, real Cosmos/Redis write or Temporal operation was performed. The specific incident's submitted flag, returned message and persisted item remain unobserved. Apply [[M6 Browser Authenticated API Debugging]] only if runtime inspection is separately authorized; do not repeat cleanup to obtain evidence.
+
+## Actual browser payload capture, 2026-12-11
+
+The user explicitly selected local capture with an invalid or absent token; production authentication is unnecessary for this check. Used the running e2e-app at5173 and its actual configured Localhost API base `http://localhost:7071/api`, not the source fallback7072. A temporary HTTP receiver serves only a disposable monitoring load response and returns409 for cleanup without executing it.
+
+Loaded sample project `CAPTURE-ONLY-PROJECT` and item `capture-only-monitoring-001` through the browser, checked Keep and clicked the actual cleanup submit button. Native form data contains `resetMonItemKeepMonitoringItems=on`. The receiver captured `POST /api/utils/cleanApfsMonitoringItem`, content type `application/json`, with exactly `{"projectNumber":"CAPTURE-ONLY-PROJECT","monitoringId":"capture-only-monitoring-001","keepMonitoringItems":true}`. The flag survives the browser, running route action and HTTP adapter.
+
+Replayed that exact captured body through PRD4279d911 handler/helper with in-memory boundaries. Response200 says `monitoring item preserved`; the sample remains active with its ID, fiscal identity and due date, while submission fields are absent. This still does not reproduce deletion with Keep checked. Saved sanitized evidence as session-local `monitoring-reset-browser-payload.json`. Stopped the receiver and closed the owned browser tab. No application edit, production call, real cleanup or Temporal mutation occurred.
+
+## MON-KEEP-CACHE-01: retained item disappears from cached lists, 2026-12-11
+
+Confirmed a cache-consistency defect in PRD4279d911. This supersedes the earlier conclusion that only the false/omitted default is a demonstrated hazard. Earlier checks verified Cosmos retention but did not exercise subsequent collection reads.
+
+`apfsAefsUtil.js` resets/upserts the monitoring record for Keep, then unconditionally calls `deleteRedisFieldsSafe` for that same record at APFS line94 and AEFS line492. `redis.deleteHashFields` executes HDEL. PRD `core.getCollectionRecords` reads through `redis-cosmos-fallback.getHashAll`, whose Cosmos fallback condition is no Redis client or an entirely empty hash. A nonempty but incomplete `core:apfs-monitoring` / `core:aefs-monitoring` hash is trusted. Missing a single monitoring ID does not trigger fallback. UI monitoring lists query the collection filtered by project, not the direct item-ID endpoint.
+
+Reproduced both APFS and AEFS using actual PRD cleanup, Redis helper, fallback and core collection-read functions against a disposable Redis7.4.12 server. Cosmos persistence uses an in-memory boundary. LOCAL is absent in the VM to exercise production cache reads. Seeded M1 and M2 in Cosmos and Redis. Before Keep, the list contains both. After Keep=true, Cosmos still has M1/M2, Redis/list only has M2, and collection loading makes zero Cosmos reads. A direct `getById` miss falls back to Cosmos, backfills M1 and restores both items to subsequent lists.
+
+Evidence is saved as session-local `monitoring-keep-cache-disappearance-evidence.json`. The disposable Redis container was stopped and removed. No application edit, production connection, business-data mutation or Temporal operation occurred. The specific user's production item remains unobserved, so this proves a mechanism for disappearance, not physical deletion of that particular document.
+
+Recommended focused correction, not applied: Keep should refresh the retained reset record in Redis; only actual deletion should HDEL its monitoring entry. Reuse the existing `setCacheSafe`/`cleanseRecord` pattern in `resetMonitoringItem.saveMonitoringItem`. Cover subsequent collection visibility with another cached item, not only the Cosmos write. See [[M6 Local Fixture Refresh]] and [[M6 Operations and Testing]].
+
+## Local fix and regression proof, 2026-12-11
+
+The user requested the fix. Updated `m6-functions/src/utils/internal/apfsAefsUtil.js` so Keep publishes the persisted, cleansed reset documents, while monitoring HDEL occurs only in the Delete branch. No exported cleanup signature, configured reset field, audit/review/workflow cleanup or false/omitted deletion default changed.
+
+An independent reviewer caught a cold-cache omission in the first candidate: publishing only the selected row into an absent hash suppresses complete Cosmos fallback and hides its siblings. Accepted and corrected before delivery. Compared full-container hydration with an atomic existing-hash update; selected the latter to avoid a full cache/Cosmos read on every administrative reset. Existing `setCacheSafe` gains opt-in `onlyIfExists`; its default behavior and existing callers are unchanged. One Redis Lua command checks EXISTS and HSETs all supplied pairs atomically. A missing or concurrently evicted hash stays absent so collection fallback can load the complete container.
+
+Permanent regression tests use actual collection fallback with in-memory Cosmos/Redis boundaries and production cache mode. Before the warm-cache correction, APFS/AEFS tests fail because selected is absent. Before the cold-cache correction, both cold tests fail because sibling is absent. Final focused run passes48tests across3suites. Scoped ESLint and Node syntax checks pass. README documents Keep, cold-cache fallback and unchanged destructive defaults.
+
+Actual updated cleanup/shared helper plus PRD collection reader pass8scenarios against disposable Redis7.4.12: warm Keep, cold Keep, hash evicted immediately before publication and Delete for both APFS/AEFS. A ninth Redis check confirms atomic multi-record publication retains unrelated cached records. Cosmos uses an in-memory boundary. Evidence is session-local `monitoring-cache-fix-smoke.json`; all disposable receivers/containers have been stopped and removed.
+
+Final full `npm run test:ci -- --runInBand` has282passing suites,4,145passing tests and18skips. It is not green: `patchData.test.js` fails during common-api-ts import with CosmosClient `Invalid URL`. Global coverage is75.2%statements/65.08%branches/76.53%lines/78.17%functions, below80/70/80/80thresholds. No unrelated test/configuration or coverage threshold was changed.
+
+Changes remain local on the existing backend dev checkout. No commit, PR, deployment, production probe or data repair was performed. The defect removes Redis entries, not Cosmos monitoring documents in the demonstrated Keep path; the specific reported production item remains unobserved. Existing missing cache entries are not automatically repaired by deployment, and physically deleted records cannot be restored by this fix.
+
+Final independent correctness review passes with no actionable patch-introduced findings. It confirms atomic existing-hash publication, cold/evicted fallback, unchanged defaults/deletion and meaningful regression assertions. Comment review keeps the single new API-contract JSDoc line with no findings. Reviewer did not rerun checks; permanent Redis boundaries emulate Lua, while the separate smoke executes it on real Redis.
+
+## DEV PR115228 published, 2026-12-11
+
+Created [DEV115228](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115228), `fix(monitoring): retain reset items in cached lists`. Source `fix/monitoring-keep-cache-20261211` is based on current DEV `50f071aebe2aba56e5514a127dacaefc7173ed85`; head `7ea9f72711e310509ed08b81ead6ef3dc860b463`. ADO readback confirms Active/non-draft, target `refs/heads/dev`, exactly four files: README, cleanup helper, shared cache helper and regression tests. No auto-complete was enabled.
+
+Publication used an isolated worktree and `npm ci --ignore-scripts` from the target lockfile, installing common-api-ts0.0.21 instead of the original workspace0.0.20. The three implementation/test files match the previously verified files byte-for-byte. Target-based focused48checks and scoped lint pass. Target-based full coverage run reports4,192pass/18skip/17fail in fmReassessmentSourceRules, plus patchData import Invalid URL; global coverage75.07/64.96/76.42/77.92 remains below thresholds. PR description records these limits without claiming CI green or weakening checks.
+
+Durable memory now forbids invalidating retained monitoring entries and requires warm/cold list checks. No merge, deployment, production reset or historical data/cache repair was performed. The original workspace changes were preserved.

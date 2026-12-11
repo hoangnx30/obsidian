@@ -33,7 +33,7 @@
 - [Reassessment Source and frozen tables](m6-reassessment-source-and-frozen-tables.md) — Outer-scroll heading fix; column order and narrow access.
 - [FM Readiness preapproval editing](m6-readiness-preapproval-editing.md) — Submitted for Approval stays editable; guards retained.
 - [Audit creation timestamps](m6-audit-created-at.md) — createdAt seconds, legacy fallback and indexed pagination.
-- [Retained monitoring reset](m6-monitoring-retained-reset.md) — Keep-mode clears 13 submission fields and cache.
+- [Retained monitoring reset](m6-monitoring-retained-reset.md) — Keep resets13 fields; atomic cache and cold fallback.
 - [PRD to DEV synchronization](m6-prd-dev-sync.md) — Four repos, worker project and in-progress merge safety.
 - [Task notification lifecycle](m6-task-notification-lifecycle.md) — Recipient feed, categories and PRD browser diagnosis.
 - [SharePoint ad-hoc utility](m6-sharepoint-adhoc-utility.md) — DEV/REG deployed459502/459503; OneDeploy terminal proof.
