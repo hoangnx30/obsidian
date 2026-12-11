@@ -4332,3 +4332,7 @@ Published [[M6 Monitoring Cleanup Preserve Item Option]] as Active/non-draft [DE
 ## [2026-12-11] Query & Update | Publish production monitoring Keep cache backport
 
 Updated [[M6 Monitoring Cleanup Preserve Item Option]] with observed DEV115228 completion171f77ce and Active/non-draft [PRD115235](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115235). Isolated fix-only branch from PRD4279d911, head22e36b14; fresh readback confirms prd target, four files, successful merge preview and no auto-complete.48focused checks/lint pass with locked PRD dependencies; full3,579pass/21skip/1Redis-readiness timeout and coverage below thresholds. No expectations/threshold changes, PRD merge/deploy or data/cache repair.
+
+## [2026-12-11] Query & Update | Publish e2e Cosmos data export into DEV PR
+
+Added [[M6 E2E Cosmos Data Export]], catalog entry, and durable memory. Active/non-draft [DEV115239](https://dev.azure.com/asiandevbank/itd-sovops/_git/m6-functions/pullrequest/115239), head9afd8d6b, targets dev with exactly four e2e-app files. Reuses migration/get-data and selected-environment server-side keys; downloads raw JSON including metadata. All50logic tests, typecheck/build and actual built-app fixture browser downloads passed. Verified screenshot attachment bytes. Existing Node/envFile warnings disclosed. No live tenant export, SSO acceptance, merge, deployment, or data mutation; original checkout changes preserved.
